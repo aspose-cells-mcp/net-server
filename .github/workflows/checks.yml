@@ -1,0 +1,38 @@
+name: Deployment checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check configuration and engine pin
+        run: |
+          for script in scripts/*.sh; do sh -n "$script"; done
+          python -m json.tool config/product-platform-plugins.json
+          git submodule update --init engine
+          python -m pip install -e ./engine pytest httpx
+          cd engine
+          python -m pytest -q tests/test_cells_net_mcp.py
+      - name: Fetch pinned private plugin when authorized
+        id: plugin
+        env:
+          GH_TOKEN: ${{ secrets.CELLS_PLUGIN_READ_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::Private plugin checks skipped. Set CELLS_PLUGIN_READ_TOKEN for integration tests."
+          else
+            git -c credential.helper= -c 'credential.helper=!gh auth git-credential' submodule update --init plugins/cells-net
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.plugin.outputs.ready == 'true'
+        run: |
+          ./scripts/setup.sh
+          cd plugins/cells-net
+          PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v
