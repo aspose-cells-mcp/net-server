@@ -8,13 +8,14 @@ This repository supplies a pinned engine/plugin composition, its catalog, and se
 
 ## Project family
 
-Publication organization: [aspose-cells-mcp](https://github.com/aspose-cells-mcp).
+These repositories work together to provide documentation-backed MCP services for Aspose.Cells for .NET. The **aspose-core-mcp** organization maintains the shared engine, and **aspose-cells-mcp** maintains the Cells/.NET components.
 
-| Repository | Role | Repository URL |
-| --- | --- | --- |
-| net-server | Cells/.NET server deployment composition | [aspose-cells-mcp/net-server](https://github.com/aspose-cells-mcp/net-server) |
-| context-engine | Shared runtime, ingestion, storage, and retrieval | [aspose-core-mcp/context-engine](https://github.com/aspose-core-mcp/context-engine) |
-| net-plugin | Cells/.NET extraction and retrieval profile | [aspose-cells-mcp/net-plugin](https://github.com/aspose-cells-mcp/net-plugin) |
+| Repository | Responsibility |
+| --- | --- |
+| [context-engine](https://github.com/aspose-core-mcp/context-engine) | Shared documentation ingestion, indexing, retrieval, and MCP infrastructure |
+| [net-plugin](https://github.com/aspose-cells-mcp/net-plugin) | Aspose.Cells for .NET documentation and API extraction and retrieval configuration |
+| [net-server](https://github.com/aspose-cells-mcp/net-server) **(this repository)** | Deployment helpers that combine pinned engine and plugin versions |
+| net-client-copilot-agent *(planned)* | GitHub Copilot agent for Aspose.Cells for .NET |
 
 ## Get the server
 
