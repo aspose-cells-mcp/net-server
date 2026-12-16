@@ -20,18 +20,7 @@ jobs:
           python -m pip install -e ./engine pytest httpx
           cd engine
           python -m pytest -q tests/test_cells_net_mcp.py
-      - name: Fetch pinned private plugin when authorized
-        id: plugin
-        env:
-          GH_TOKEN: ${{ secrets.CELLS_PLUGIN_READ_TOKEN }}
-        run: |
-          if [ -z "$GH_TOKEN" ]; then
-            echo "::notice::Private plugin checks skipped. Set CELLS_PLUGIN_READ_TOKEN for integration tests."
-          else
-            git -c credential.helper= -c 'credential.helper=!gh auth git-credential' submodule update --init plugins/cells-net
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          fi
-      - if: steps.plugin.outputs.ready == 'true'
+      - name: Verify registration and plugin regressions
         run: |
           ./scripts/setup.sh
           cd plugins/cells-net

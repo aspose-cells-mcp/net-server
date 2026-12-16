@@ -23,7 +23,7 @@ git clone https://github.com/aspose-cells-mcp/net-server.git
 cd net-server
 ```
 
-The engine and plugin are pinned to specific commits. Authenticate Git with read access to both private Cells repositories before setup. Setup initializes only these immediate components. Do not clone recursively: the engine retains historical documentation submodules that this deployment does not need.
+The engine and plugin are pinned to specific commits. Setup initializes only these immediate components. Do not clone recursively: the engine retains historical documentation submodules that this deployment does not need.
 
 ## Setup and verification
 
@@ -81,9 +81,6 @@ Gitlinks pin exact revisions. Updating an upstream branch does not update this d
 
 ## Validation and licenses
 
-GitHub Actions checks scripts, catalog syntax and the pinned engine’s Cells route.
-For registration and plugin tests in CI, configure the repository secret
-`CELLS_PLUGIN_READ_TOKEN` with read-only contents access to `aspose-cells-mcp/net-plugin`.
-Without that secret, run setup and the plugin suite locally.
+GitHub Actions fetches both pinned components without repository credentials and runs the engine route tests, registration checks, and plugin regression suite on Python 3.12.
 
 Engine and plugin license texts and notices are supplied by their respective pinned repositories. Preserve them when distributing those components. This repository is licensed under [MIT](LICENSE), copyright (c) 2001–2026 Aspose Pty Ltd.
